@@ -1,0 +1,25 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Define the function for daylight hours over the year
+# t goes from 0 (January) to 12 (December)
+t = np.linspace(0, 12, 500)
+daylight_hours = 12 + 4 * np.cos((2 * np.pi / 12) * (t - 6))
+
+# Plotting the function
+plt.figure(figsize=(10, 5))
+plt.plot(t, daylight_hours, color='orange', label='Daylight Hours')
+plt.title('Number of Daylight Hours Throughout the Year')
+plt.xlabel('Month')
+plt.ylabel('Daylight Hours')
+plt.xticks(
+    ticks=np.arange(0, 13, 1),
+    labels=['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 
+            'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+)
+plt.yticks(np.arange(8, 17, 1))
+plt.grid(True)
+plt.axhline(12, color='gray', linestyle='--', linewidth=1)
+plt.legend()
+plt.tight_layout()
+plt.show()
